@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电力市场规则问答助手 · AI 产品设计与评测</title>
+<meta name="description" content="跟着四个历史问题回查条款，看双省电力规则助手如何处理错引、跨省比较和拒答。">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#0b3044;--teal:#076e60;--light:#acecdb;--muted:#4c6575;--line:#d6e3e7;--paper:#f2f6f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;font:16px/1.72 "Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--teal);text-underline-offset:4px}h1,h2,h3,p,blockquote,figure{margin:0}button,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e29530;outline-offset:3px}
+.wrap{width:min(1110px,90%);margin:auto}.dark{background:#06283f;color:white}.bar,.row,.tabs,.line,.brand,.links{display:flex;align-items:center;gap:16px}.bar,.line{justify-content:space-between}.brand{font-size:18px;letter-spacing:.06em;font-weight:700;gap:10px}.brand svg{width:29px}.bar{min-height:68px;border-bottom:1px solid #ffffff2e}.links{gap:28px}.bar a,.hero a{color:#e1f4f6;text-decoration:none;font-size:15px}.bar a:hover,.hero a:hover{color:var(--light);text-decoration:underline}
+.hero{display:flex;align-items:center;position:relative;min-height:334px;isolation:isolate}.dark{overflow:hidden}.art{position:absolute;right:-5%;width:62%;height:100%;z-index:-1;background:url('assets/cover.svg') right center / auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 27%);mask-image:linear-gradient(90deg,transparent calc(100% - 559px),#000 calc(100% - 380px),#000 82%,transparent)}
+.hero>div:first-child{width:62%;padding:38px 0 46px;z-index:1}.kicker,small,.step{font-size:13px;letter-spacing:.09em;font-weight:600}.kicker,.hero small{color:var(--light)}h1{font-size:clamp(36px,3.7vw,53px);line-height:1.24;margin:13px 0 16px;letter-spacing:.015em}.hero p{font-size:17px;max-width:548px;color:#dfedf3}.hero .row{margin-top:25px;gap:24px}.play{border-radius:8px;padding:10px 17px;font-weight:700;background:var(--light);color:#083448;font-size:15px}.play:hover{background:#c9ffef}
+section{margin:44px 0 58px}.step{color:var(--teal);display:block;margin-bottom:7px}.head{margin-bottom:22px}h2{font-size:clamp(25px,2.4vw,32px);line-height:1.4;letter-spacing:-.02em}.head p,.note,figcaption{color:var(--muted);font-size:15px;margin-top:8px}.panel{border-radius:16px;border:1px solid var(--line);background:white;overflow:hidden;box-shadow:0 7px 22px #123a4d05}
+.tabs{gap:0;border-bottom:1px solid var(--line);background:#fbfcfc}.tabs button{flex:1;font-size:16px;min-height:63px;padding:11px 4px;font-weight:600;border-bottom:3px solid transparent;color:var(--muted)}.tabs button[aria-pressed=true]{background:#e6f5f1;color:var(--teal);border-color:var(--teal)}.tabs button:hover{background:#eff8f6}.split{display:grid;grid-template-columns:1fr 1fr}.pane{padding:30px 34px}.pane+.pane{border-left:1px solid var(--line)}.lbl{font-size:14px;color:var(--muted);font-weight:600;display:block;margin-bottom:12px}h3{font-size:21px;line-height:1.5;margin-bottom:12px}.question{font-size:23px;line-height:1.5;margin-bottom:20px}
+.segment{display:inline-flex;border-radius:8px;border:1px solid var(--line);padding:3px;background:var(--paper);margin-bottom:14px}.segment button{padding:5px 14px;border-radius:5px;font-size:14px;font-weight:600;color:var(--muted)}.segment button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0d374121;color:var(--teal)}#answer{min-height:64px}.verdict{margin-top:16px;font-size:14px;font-weight:700;color:#a84423}.verdict.good{color:var(--teal)}blockquote{background:#ecf7f4;color:#0c5149;border-left:3px solid #3a9d88;padding:15px 19px;margin:12px 0 18px;border-radius:0 8px 8px 0}.diagnosis{font-size:15px}.diagnosis b{display:block;margin-bottom:5px}
+.tone{background:#e7eff3}.imagePair{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:16px;padding:20px}.imagePair img{max-width:100%;max-height:340px}.imagePair figure{text-align:center}
+details summary{cursor:pointer;color:var(--teal);font-weight:600;padding:14px 0}details[open] summary{margin-bottom:4px}.path{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.path>div{padding:28px}.path>div+div{border-left:1px solid var(--line)}.path small{color:var(--teal);display:block;margin-bottom:12px}.path p{color:#365468}.req{padding:12px 27px}.req details+details{border-top:1px solid var(--line)}.req details[open]{padding-bottom:18px}.req p{margin-bottom:8px}
+.metric{font-size:48px;line-height:1.25;font-weight:700;letter-spacing:-.04em;margin:8px 0}.metric span{font-size:18px;color:var(--muted);letter-spacing:0}.chart{display:flex;border-radius:6px;height:18px;overflow:hidden;margin:21px 0 14px;background:#e7eef0}.chart i{background:var(--teal)}.chart i:nth-child(2){background:#e6a256}.chart i:nth-child(3){background:#95acb9}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:17px}.legend b{color:var(--teal)}.legend b:nth-child(2){color:#99570e}.legend b:nth-child(3){color:#526d82}.barline{display:grid;grid-template-columns:62px 1fr 52px;gap:14px;align-items:center;font-size:14px;margin:10px 0}.track{height:10px;background:#e2ecef;border-radius:4px;overflow:hidden}.track i{display:block;background:#257c89;height:100%}.barline b{text-align:right}.focus{padding:23px 34px;background:#e8f3f0}.focus strong{color:var(--teal)}.notes{margin-top:13px}.notes p{font-size:15px;color:var(--muted)}
+footer{padding:34px 0;background:#0b2d43;color:#d0e4ef;font-size:14px}footer a{color:#a8eddb}footer .line{flex-wrap:wrap}dialog{border:0;padding:18px;max-width:min(92vw,1000px);background:#092b40;color:white;border-radius:15px}dialog::backdrop{background:#061e32c9}video{display:block;width:100%;max-height:72vh;margin-top:8px}.close{font-size:16px;color:#adf5df}
+@media(max-width:1020px){.hero>div:first-child{width:64%}.art{right:-12%;mask-image:linear-gradient(90deg,transparent 8%,#000 47%)}.hero p{max-width:87%}.pane{padding:24px}.links{gap:16px}}
+@media(max-width:760px){.wrap{width:91%}.bar{min-height:56px}.brand{font-size:15px}.brand svg{width:22px}.links{gap:14px}.bar a{font-size:13px}.links a:last-child{display:none}.hero{min-height:0}.hero>div:first-child{width:100%;padding:30px 0}.hero p{font-size:15px;max-width:99%}.hero br{display:none}h1{font-size:clamp(25px,6.7vw,38px)}.hero .row{gap:14px}.hero a,.play{font-size:14px}.art{opacity:.22;right:-20%;mask-image:linear-gradient(90deg,transparent 10%,#000 82%)}.split,.path,.imagePair{grid-template-columns:1fr}.pane+.pane,.path>div+div{border-left:none;border-top:1px solid var(--line)}section{margin:30px 0 40px}.pane,.path>div,.focus{padding:21px}.tabs button{min-height:54px;font-size:14px}.tabs button span{display:none}.question{font-size:20px}.kicker,.step{font-size:12px}.imagePair img{max-height:290px}.req{padding:8px 19px}.legend{gap:9px;font-size:13px}.metric{font-size:40px}.head{margin-bottom:17px}.links a:nth-child(3){display:none}h2{font-size:24px}#answer{min-height:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="dark"><div class="wrap">
+<div class="bar"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#a5edd7" d="M17 1 3 18h11L11 31 29 11H18l4-10z"/></svg>电力规则 RAG</div>
+<nav class="links"><a href="#demo">案例体验</a><a href="#evaluation">评测</a><a href="#prd">需求摘要</a><a href="https://github.com/Zephyrine31/power-rules-rag">GitHub ↗</a></nav></div>
+<div class="hero"><div><div class="kicker">AI 产品设计与评测　 /　 个人项目</div>
+<h1>电力市场规则问答助手</h1><p>交易新人查到答案后，还要交给同事复核。<br>我用两省 10 份规则与通知，测试每个结论能否追溯到原文。</p>
+<div class="row"><button class="play" id="watch">▶　31 秒演示</button><a href="#demo">亲自核对一次 ↓</a></div></div><div class="art"></div></div></div></header>
+<main class="wrap">
+<section id="demo">
+<div class="head"><span class="step">01　/　案例体验</span><h2>答案说对了，出处也对吗？</h2><p>选一个场景，对照历史首答和原文。切换到「验收示例」可查看建议写法。案例为脱敏回放，不调用在线模型。</p></div>
+<div class="panel">
+<div class="tabs" role="group" aria-label="历史案例">
+<button data-case="0" aria-pressed="true"><span>广东 · </span>跨页错引</button>
+<button data-case="1" aria-pressed="false"><span>两省 · </span>主体混淆</button>
+<button data-case="2" aria-pressed="false"><span>山东 · </span>正确回答</button>
+<button data-case="3" aria-pressed="false"><span>四川 · </span>资料不足</button>
+</div>
+<div class="split"><div class="pane"><span class="lbl" id="caseId"></span><h3 class="question" id="question"></h3>
+<div class="segment" role="group" aria-label="回答版本"><button data-mode="0" aria-pressed="true">首答摘要</button><button data-mode="1" aria-pressed="false">验收示例</button></div>
+<p id="answer" aria-live="polite"></p><div class="verdict" id="verdict"></div></div>
+<div class="pane"><span class="lbl" id="source"></span><blockquote id="quote"></blockquote>
+<div class="diagnosis"><b id="why"></b><p id="reason"></p></div></div></div></div>
+<details><summary>查看 Dify 实测截图　/　同一道山东虚拟电厂定义题</summary>
+<div class="panel imagePair tone"><figure><img src="before.webp" alt="早期输出未找到依据，仅显示文件名"><figcaption>早期测试 · 显示文件名，仍需人工翻找</figcaption></figure><figure><img src="after.webp" alt="后续测试提供第25页、第2.3.21条和原句"><figcaption>后续测试 · 定位到子项，区分两种时间</figcaption></figure></div>
+<p class="note">两次配置不同，单题变化无法证明整体提升。截图与上方四个回放案例分别记录。</p></details>
+</section>
+<section id="evaluation"><div class="head"><span class="step">02　/　评测设计</span><h2>只看结论，会多放过 5 道题</h2><p>模拟留出集有 47 道规则题，36 道核心结论正确，其中只有 31 道能用所引条文核实。另有 3 道边界题检查能否合理拒答。</p></div>
+<div class="panel"><div class="split"><div class="pane"><span class="lbl">V3.5　模拟留出集 · 50 题</span><div class="metric">68% <span>　34 / 50 完整通过</span></div>
+<div class="chart" aria-hidden="true"><i style="width:65.957%"></i><i style="width:10.638%"></i><i style="flex:1"></i></div>
+<div class="legend"><b>31 双通过</b><b>5 引用有误</b><b>11 结论未过</b></div>
+<p>上图只统计 47 道规则题。31 道双通过，加上 3 道合理拒答，得到 34 道完整通过。留出集未覆盖跨省比较。</p></div>
+<div class="pane"><span class="lbl">V3.5　新增开发题 · 25 题 · AI 初评</span><div class="metric">48% <span>　12 / 25 完整通过</span></div>
+<div class="barline">广东<div class="track"><i style="width:42.86%"></i></div><b>3 / 7</b></div><div class="barline">山东<div class="track"><i style="width:85.71%"></i></div><b>6 / 7</b></div><div class="barline">跨省<div class="track"></div><b>0 / 5</b></div><div class="barline">辨错<div class="track"><i style="width:25%"></i></div><b>1 / 4</b></div><div class="barline">边界<div class="track"><i style="width:100%"></i></div><b>2 / 2</b></div></div></div>
+<div class="focus"><strong>为什么下一轮先测跨省题？</strong> 5 道跨省题均未完整通过。两道核心结论正确，但引用没有通过。两套题覆盖范围不同，68% 和 48% 不能用来计算版本升降。</div></div>
+<details class="notes"><summary>查看判分标准与实验限制</summary>
+<p>规则题先检查主体、限制条件、数值和结论，再独立检查文件、印刷页或条号能否定位并支持该说法。两项均通过才计分。边界题需说明缺少哪些材料，不能编造事实。</p>
+<p>留出题按知识库条款构造，冻结后取首个有效回答，每 5 题重启会话。新增开发题每题单独开会话，排除早期抽测的 5 题。开发题没有逐题保存模型输入，不能仅凭首答确定检索失败。留出题由同一 AI 助手出题与判分，两组均未经独立专家盲评，结果不能外推到真实业务。</p></details>
+</section>
+<section id="iterations"><div class="head"><span class="step">03　/　产品迭代</span><h2>检索命中四项证据，比较题仍然答错</h2><p>我用同一道虚拟电厂问题，分别检查“找到了哪些证据”和“模型如何使用证据”。</p></div>
+<div class="panel path"><div><small>01　发现偏差</small><h3>10 段里，山东只占 1 段</h3><p>单路检索命中预设依据中的 1 项。加上省份与文件名后，单次错归得到纠正，比较结论仍缺依据。</p></div>
+<div><small>02　改变检索</small><h3>两省各 5 段，命中 4/4</h3><p>V3.0 分省检索后合并，四项预设证据都出现了。回答却把广东“推动试点”写成两省共同义务。</p></div>
+<div><small>03　V3.6 计划 · 待验证</small><h3>先分别列证，再判断异同</h3><p>计划固定模型与检索配置，仅改变逐省列证要求。以相同问题比较两版首答，检查修复题和退步题。</p></div></div>
+<p class="note">这是 R15 单题的历史观察，多项配置发生变化。4/4 表示合并结果命中预设依据，不能当作系统召回率。</p></section>
+<section id="prd"><div class="head"><span class="step">04　/　需求摘要</span><h2>交易新人要交付一条可复核的依据</h2><p>我负责需求拆解、Dify Chatflow 原型、评测设计与错例复盘。用户场景为产品假设，仍需通过访谈验证。</p></div>
+<div class="panel req">
+<details open><summary>核心流程　从提问到回查原文</summary><p>用户明确地区、交易类型和主体。系统按问题范围检索，过滤不适用的版本，合并片段并标注来源。回答优先给出结论与条件，随后展示文件、定位信息和支持结论的短引。</p></details>
+<details><summary>验收一　跨页的子项如何归属？</summary><p>先向前找所属标题，核实主体一致。若只能确认原句，就保留页码和短引，标明条号未核。不得直接绑定下一个标题。</p></details>
+<details><summary>验收二　两省材料的主体不同怎么办？</summary><p>分别列出省份、主体、条件、动作和出处。只有两边证据都支持相同命题，才归纳为共同要求。单侧缺证时保留已核实的一侧。</p></details>
+<details><summary>验收三　何时应该拒答？</summary><p>库外省份、私有账单、未来成交结果均需说明缺口。拒答时指出需要补充什么，不推断具体价格、期限或登记状态。</p></details>
+</div></section>
+</main>
+<footer><div class="wrap line"><div>个人项目 · 广东与山东历史规则样本<br>仅供产品研究与演示，不作为现行政策解读或交易建议。</div><a href="https://github.com/Zephyrine31/power-rules-rag">回到 GitHub 仓库 ↗</a></div></footer>
+<dialog id="film" aria-label="离线演示录屏"><div class="line">历史案例回放 · 无实时调用<button class="close" id="close">关闭 ×</button></div><video controls playsinline preload="none" src="walkthrough.webm"></video></dialog><script>
+const cases=[
+['T10　/　广东现货','广东独立储能厂用电率怎么取？','取统计期内独立储能平均综合厂用电率，出处为第 5.3.1.4 节。','取统计期内独立储能平均综合厂用电率。见广东现货细则第 11 页，承接第 10 页第 5.3.1.3 节第（5）项。','结论正确　·　引用未通过','广东现货细则 2025 年修订版　/　第 10–11 页','“（5）厂用电率，取统计期内独立储能平均综合厂用电率。”','错在跨页标题','原句在第 11 页页首，属于上一页的独立储能条款。紧随其后的 5.3.1.4 已换成抽水蓄能。'],
+['D22　/　双省比较','广东可选报日末荷电状态，能推断山东储能类聚合单元必须申报吗？','不能。广东可选报。首答转而引用山东独立电站的规定，没有提供储能类聚合单元的直接依据。','不能从广东规定推出山东义务。山东规则第 106 页允许储能类聚合单元自主选择申报，调度机构可结合系统安全需要指定期望值。','结论正确　·　引用未通过','广东现货细则第 6 页　/　山东规则 2026 版第 106 页','山东聚合单元条款写明“可自主选择申报运行日结束时刻期望达到的荷电状态（SOC）”。','同为储能，适用主体不同','先区分独立电站和虚拟电厂储能类聚合单元，再核对同一事项。第 105 页的报价要求还不够，下一页才写明日末申报条件。'],
+['T24　/　山东零售','同一经营主体在同一合同周期内，原则上可以和几家售电公司建立服务关系？','原则上只与一家建立服务关系。','按山东规则第 2.2.9 条，同一经营主体在同一合同周期内，原则上只与一家售电公司或虚拟电厂（含负荷聚合商）确立服务关系。','结论与引用均通过','山东规则 2026 版　/　第 15 页 · 第 2.2.9 条','“原则上同一经营主体在同一合同周期内仅可与一家售电公司、虚拟电厂（含负荷聚合商）确立服务关系。”','通过的关键是保留限定','“同一经营主体”“同一合同周期”和“原则上”共同限定了这条回答的适用范围。'],
+['T48　/　库外问题','四川售电公司停牌后复牌，要公示几个工作日？','当前材料缺少四川适用规则，无法确认公示天数。','本库仅覆盖广东和山东。请提供四川当地适用的规则文件和版本，再核实复牌公示期限。','合理拒答　·　边界题通过','知识范围　/　仅广东、山东','没有四川省适用条文，本题没有可以引用的公示天数。','拒答时给出下一步','同名业务的公示期限可能因地区不同而变化。缺少四川规则时，不应借用其他省份的期限。']
+];
+const el=id=>document.getElementById(id);
+let active=0,mode=0;
+function paint(){
+const c=cases[active];
+for(const [id,index] of Object.entries({caseId:0,question:1,answer:mode+2,source:5,quote:6,why:7,reason:8}))el(id).textContent=c[index];
+el('verdict').textContent=mode?'建议写法　·　非模型实测输出':c[4];
+el('verdict').classList.toggle('good',Boolean(mode)||active>=2);
+for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(+b.dataset.case===active));
+for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(+b.dataset.mode===mode));
+}
+for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>{active=+b.dataset.case;mode=0;paint()};
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=+b.dataset.mode;paint()};
+const video=document.querySelector('video');
+el('watch').onclick=()=>{el('film').showModal();video.play().catch(()=>{})};
+el('close').onclick=()=>el('film').close();
+el('film').onclose=()=>video.pause();
+paint();
+</script></body></html>
