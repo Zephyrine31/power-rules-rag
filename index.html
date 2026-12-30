@@ -19,10 +19,72 @@ details summary{cursor:pointer;color:var(--teal);font-weight:600;padding:14px 0}
 .metric{font-size:48px;line-height:1.25;font-weight:700;letter-spacing:-.04em;margin:8px 0}.metric span{font-size:18px;color:var(--muted);letter-spacing:0}.chart{display:flex;border-radius:6px;height:18px;overflow:hidden;margin:21px 0 14px;background:#e7eef0}.chart i{background:var(--teal)}.chart i:nth-child(2){background:#e6a256}.chart i:nth-child(3){background:#95acb9}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:17px}.legend b{color:var(--teal)}.legend b:nth-child(2){color:#99570e}.legend b:nth-child(3){color:#526d82}.barline{display:grid;grid-template-columns:62px 1fr 52px;gap:14px;align-items:center;font-size:14px;margin:10px 0}.track{height:10px;background:#e2ecef;border-radius:4px;overflow:hidden}.track i{display:block;background:#257c89;height:100%}.barline b{text-align:right}.focus{padding:23px 34px;background:#e8f3f0}.focus strong{color:var(--teal)}.notes{margin-top:13px}.notes p{font-size:15px;color:var(--muted)}
 
 .stats{display:flex;gap:28px;margin:22px 0 4px;flex-wrap:wrap}.stats div{font-size:13px;color:#cfe6ee}.stats b{display:block;font-size:30px;line-height:1.1;color:white}.role{margin-top:14px;font-size:14px;color:#cfe6ee;max-width:560px}.role b{color:var(--light)}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tags span{border:1px solid #ffffff55;border-radius:999px;padding:2px 10px;font-size:13px;color:#e1f4f6}.secondary{border:1px solid #ffffff88;border-radius:8px;padding:9px 15px;font-weight:600;color:#e1f4f6;font-size:15px}.secondary:hover{border-color:var(--light);color:var(--light)}a.play{text-decoration:none}
-.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px}.node{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:18px;background:#fbfdfd}.node small{color:var(--teal);font-weight:700}.node h3{font-size:18px;margin:6px 0}.node p{font-size:14px;color:var(--muted)}.archNote{padding:0 24px 22px;color:var(--muted);font-size:14px}
+/* The two query variables are independent. Dify schedules SD before GD. */
+#design{--mint:#8be7ce;--wire:#61cfb5;--navy:#092e45}
+.rag-live{background:radial-gradient(#91cae019 .9px,transparent 1px) 0 0/18px 18px,var(--navy);color:white;padding:24px 3% 28px}
+.rag-cap,.rag-kb,.rag-offline,.rag-offline div,.rag-branches>div,.rag-proof summary,.rag-retrieve,.kb-origin{display:flex;align-items:center}
+.rag-cap{justify-content:space-between;font-size:16px}.rag-cap strong:before{content:"";display:inline-block;width:9px;height:9px;background:var(--mint);border-radius:50%;margin-right:10px}
+.rag-cap span{font:14px Arial,sans-serif;color:#c4dce4}
+.rag-path{display:grid;align-items:center;grid-template-columns:18fr 6fr 21fr 6fr 20fr 5fr 24fr;margin:28px 0}
+.rag-unit,.rag-branches>div{border-radius:12px;background:#133e56;border:1px solid #608399}
+.rag-unit{padding:18px 6%;text-align:center}.rag-map svg,.rag-proof svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;width:24px;height:24px}
+.rag-unit svg{color:var(--mint);margin:0 auto 8px}.rag-map b{font-size:17px}
+.rag-map p{font-size:14px;line-height:1.65;color:#d3e4ec;margin-top:5px}
+.rag-branches{display:grid;gap:20px}
+.rag-branches>div{justify-content:space-between;padding:0 8%;height:64px;background:#dbf8ef;color:#084f47;border-color:#83d5bc}
+.rag-branches b{display:flex;align-items:center;gap:9px}
+.rag-branches em{font-size:12px;background:#096f60;color:#fff;font-style:normal;line-height:22px;width:22px;text-align:center;border-radius:50%}
+.rag-branches span{font-size:13px;color:#216459}
+.rag-answer{background:#0b4c51;border-color:#48b59d;padding:16px 6%}
+.rag-answer p{margin:2px 0 12px}.rag-answer div{font-size:14px;display:flex;justify-content:space-between;border-top:1px solid #ffffff30;padding:8px 0 0}.rag-answer div+div{margin-top:7px}.rag-answer span{color:var(--mint)}
+.rag-wire{position:relative;height:84px;color:var(--wire)}
+.rag-wire:before,.rag-wire:after,.rag-wire i:after{position:absolute;content:""}
+.rag-wire:before{background:currentColor;width:44%;height:2px;left:0;top:calc(50% - 1px)}
+.rag-wire i{position:absolute;inset:-1px 0 50% 43%;border:solid currentColor;border-width:2px 0 0 2px;border-radius:10px 0 0}
+.rag-wire i+i{inset:50% 0 -1px 43%;border-width:0 0 2px 2px;border-radius:0 0 0 10px}
+.rag-wire i:after,.rag-wire:after{right:0;top:calc(50% - 5px);border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor}
+.rag-wire i:after{top:-6px}.rag-wire i+i:after{top:auto;bottom:-6px}
+.fork:after,.join i:after{display:none}.join i,.join i+i{transform:scaleX(-1);left:0;right:43%}.join:before{left:auto;right:0}
+.straight:before{width:100%}
+.rag-kb{border-top:1px solid #ffffff35;justify-content:space-around;padding-top:20px}
+.kb-origin{color:var(--mint);gap:14px}.rag-kb b{font-size:15px;line-height:1.5}.rag-kb p{margin-top:1px}.rag-retrieve{gap:clamp(14px,3vw,40px)}.rag-retrieve span,.rag-offline i{font:22px Arial;color:var(--mint)}
+.rag-offline{margin:0;background:#e7f4f0;gap:3%;padding:18px 3%;font-size:15px;color:#234e50;flex-wrap:wrap;row-gap:8px}
+.rag-offline strong{color:var(--teal)}.rag-offline div{gap:14px}.rag-offline i{color:#488878;font-style:normal}.rag-offline small{font-size:13px;font-weight:400;letter-spacing:0;margin-left:auto}
+.rag-proof{margin:12px 0 24px;border:1px solid var(--line);border-radius:12px;background:white}
+.rag-proof summary{gap:11px;list-style:none;padding:15px 20px}.rag-proof summary::-webkit-details-marker{display:none}.rag-proof svg{height:21px;width:21px}
+.rag-proof summary span{margin-left:auto;color:var(--muted);font-weight:400;font-size:14px}.rag-proof summary:after{content:"";height:7px;width:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 10px}
+.rag-proof[open] summary:after{transform:rotate(225deg);margin-top:4px}.rag-proof figure{padding:0 16px 16px}
+.rag-photo{overflow:auto;border-radius:8px;scrollbar-color:#66a998 #162f39}.rag-photo img{display:block;width:100%;min-width:100%;height:auto}.rag-proof figcaption{font-size:14px}.rag-proof a{float:right;margin-left:12px}.rag-proof figcaption:after{content:"";display:block;clear:both}
+.rag-trade h3{font-size:18px;margin-bottom:14px}.rag-trade dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:3%}
+.rag-trade dl div{border-left:3px solid #389e89;padding:0 14px}
+.rag-trade dt{font-size:16px;font-weight:700}.rag-trade dd{margin:4px 0 0;font-size:14px;color:var(--muted)}
+@media(min-width:901px) and (max-width:1100px){.rag-live{padding-inline:2%}.rag-branches>div{padding-inline:6%}.rag-branches b{gap:5px}.rag-map b{font-size:15px}.rag-map p,.rag-answer div{font-size:13px}.rag-unit{padding-inline:3%}.rag-offline div{gap:9px}}
+@media(max-width:900px){
+.rag-live{padding:18px 5% 20px}.rag-cap{font-size:14px}.rag-cap span{font-size:12px}.rag-cap strong:before{width:7px;height:7px;margin-right:7px}
+.rag-path{display:flex;flex-direction:column;margin:20px auto;max-width:530px}
+.rag-unit{width:91%;padding:12px 6px}.rag-map b{font-size:16px}.rag-unit:not(.rag-answer) svg{display:inline-block;width:19px;height:19px;vertical-align:-4px;margin:0 8px 0 0}.rag-map p{font-size:13px;margin-top:3px}
+.rag-unit br{display:none}.rag-unit:not(.rag-answer) p{display:flex;justify-content:center;column-gap:7px;flex-wrap:wrap}
+.rag-wire{height:35px;width:52%}.rag-wire:before{top:0;left:calc(50% - 1px);width:2px;height:52%}
+.rag-wire i{inset:48% 50% 0 -1px;border-width:2px 0 0 2px;border-radius:8px 0 0 0}
+.rag-wire i+i{inset:48% -1px 0 50%;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
+.rag-wire i:after,.rag-wire i+i:after,.rag-wire:after{top:auto;bottom:0;right:auto;left:calc(50% - 5px);border-width:8px 5px 0;border-color:currentColor transparent transparent}
+.rag-wire i:after{left:-6px}.rag-wire i+i:after{left:auto;right:-6px}
+.join i,.join i+i{transform:scaleY(-1);top:0;bottom:48%}.join i{left:-1px;right:50%}.join i+i{left:50%;right:-1px}.join:before{top:auto;bottom:0;left:calc(50% - 1px)}
+.straight{height:28px}.straight:before{height:100%}
+.rag-branches{display:grid;width:100%;gap:4%;grid-template-columns:1fr 1fr}
+.rag-branches>div{display:flex;flex-direction:column;justify-content:center;padding:0;height:72px}.rag-branches b{gap:6px}.rag-branches em{width:20px;line-height:20px}
+.rag-answer{padding-inline:8%}.rag-answer div{max-width:290px;margin-inline:auto}
+.rag-kb{display:block;padding:14px 0 0;max-width:530px;margin:auto}.kb-origin{justify-content:center;gap:6px;margin-bottom:6px}.kb-origin svg{width:18px;height:18px}.kb-origin br{display:none}
+.rag-kb>div:nth-child(2){text-align:center}.rag-kb>div:nth-child(2) p{display:inline;margin-left:7px}
+.rag-retrieve{justify-content:space-around;text-align:center;gap:5px;margin-top:12px}.rag-kb b{font-size:14px}.rag-kb p{font-size:12px}
+.rag-offline{display:block;padding:12px 4%;font-size:13px;text-align:center}.rag-offline div{gap:5px;font-size:13px;justify-content:center;flex-wrap:wrap;margin-block:4px}.rag-offline i{font-size:14px}.rag-offline small{font-size:12px}
+.rag-photo img{min-width:1580px}.rag-proof figcaption:before{content:"左右滑动查看画布　";color:var(--teal);display:block}.rag-proof summary{font-size:15px;padding:14px}.rag-proof summary:after{margin-left:auto}.rag-proof summary span{display:none}
+.rag-trade dl{display:flex;flex-direction:column;gap:15px}.rag-trade dl div{padding-right:0}
+}
+@media(max-width:400px){.rag-live{padding-inline:4%}.rag-offline div{gap:3px;font-size:12px}.rag-offline i{font-size:12px}.rag-map .rag-unit p{font-size:13px}.rag-cap span{font-size:11px}.rag-kb p{font-size:12px}.rag-branches b{font-size:14px}}
 .evidence{border-top:1px solid var(--line);padding:22px 34px;background:#f7fbf9}.evidence h3{font-size:17px}.evGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}.evGrid dt{font-size:12px;color:var(--muted);font-weight:700}.evGrid dd{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere}.evQuote{grid-column:1/-1}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e8f3f0;color:var(--teal)}tr:last-child td{border-bottom:0}.tableWrap{overflow-x:auto}
-@media(max-width:760px){.arch{grid-template-columns:1fr;padding:18px}.evGrid{grid-template-columns:1fr 1fr}.evidence{padding:20px}.stats{gap:18px}.stats b{font-size:24px}th,td{padding:11px;min-width:130px}}
+@media(max-width:760px){.evGrid{grid-template-columns:1fr 1fr}.evidence{padding:20px}.stats{gap:18px}.stats b{font-size:24px}th,td{padding:11px;min-width:130px}}
 footer{padding:34px 0;background:#0b2d43;color:#d0e4ef;font-size:14px}footer a{color:#a8eddb}footer .line{flex-wrap:wrap}dialog{border:0;padding:18px;max-width:min(92vw,1000px);background:#092b40;color:white;border-radius:15px}dialog::backdrop{background:#061e32c9}video{display:block;width:100%;max-height:72vh;margin-top:8px}.close{font-size:16px;color:#adf5df}
 @media(max-width:1020px){.hero>div:first-child{width:64%}.art{right:-12%;mask-image:linear-gradient(90deg,transparent 8%,#000 47%)}.hero p{max-width:87%}.pane{padding:24px}.links{gap:16px}}
 @media(max-width:760px){.wrap{width:91%}.bar{min-height:56px}.brand{font-size:15px}.brand svg{width:22px}.links{gap:14px}.bar a{font-size:13px}.links a:last-child{display:none}.hero{min-height:0}.hero>div:first-child{width:100%;padding:30px 0}.hero p{font-size:15px;max-width:99%}.hero br{display:none}h1{font-size:clamp(25px,6.7vw,38px)}.hero .row{gap:14px}.hero a,.play{font-size:14px}.art{opacity:.22;right:-20%;mask-image:linear-gradient(90deg,transparent 10%,#000 82%)}.split,.path,.imagePair{grid-template-columns:1fr}.pane+.pane,.path>div+div{border-left:none;border-top:1px solid var(--line)}section{margin:30px 0 40px}.pane,.path>div,.focus{padding:21px}.tabs button{min-height:54px;font-size:14px}.tabs button span{display:none}.question{font-size:20px}.kicker,.step{font-size:12px}.imagePair img{max-height:290px}.req{padding:8px 19px}.legend{gap:9px;font-size:13px}.metric{font-size:40px}.head{margin-bottom:17px}.links a:nth-child(3){display:none}h2{font-size:24px}#answer{min-height:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -59,15 +121,57 @@ footer{padding:34px 0;background:#0b2d43;color:#d0e4ef;font-size:14px}footer a{c
 <div class="panel imagePair tone"><figure><img src="before.webp" alt="早期输出未找到依据，仅显示文件名"><figcaption>早期测试 · 显示文件名，仍需人工翻找</figcaption></figure><figure><img src="after.webp" alt="后续测试提供第25页、第2.3.21条和原句"><figcaption>后续测试 · 定位到子项，区分两种时间</figcaption></figure></div>
 <p class="note">两次配置不同，单题变化无法证明整体提升。截图与上方四个回放案例分别记录。</p></details>
 </section>
-<section id="design"><div class="head"><span class="step">02　/　设计方案</span><h2>RAG 产品架构：先分省取证，再生成与校验</h2><p>逻辑架构依据现有 README 与真实流程整理；Dify 工作流脱敏截图见案例体验区实测图。</p></div>
-<div class="panel"><div class="arch">
-<div class="node"><small>01 · 问题理解</small><h3>识别省份与主体</h3><p>先判断问题涉及广东、山东还是跨省比较，并识别交易主体与事项，避免同名概念串省。</p></div>
-<div class="node"><small>02 · 分省检索</small><h3>双路取证</h3><p>跨省问题拆为广东、山东两路分别检索、配额保留证据，再合并，避免单省片段挤占另一省依据。</p></div>
-<div class="node"><small>03 · 文档组织</small><h3>父子分段</h3><p>10 份规则与通知按父子段组织，子段负责命中，父段保留条款上下文与适用条件。</p></div>
-<div class="node"><small>04 · 召回排序</small><h3>混合检索 + 重排</h3><p>混合检索召回候选片段，重排后按文件版本筛选、去重，并标注省份与文件来源。</p></div>
-<div class="node"><small>05 · 回答生成</small><h3>Qwen-plus 生成</h3><p>基于入选证据生成结论，保留主体、条件与限定词；证据不足时说明缺口而非补写。</p></div>
-<div class="node"><small>06 · 引用校验</small><h3>结论与引用双判</h3><p>核对文件、页码、条号与短引能否支持结论；条号未核或主体不符时降级提示或拒答。</p></div>
-</div><p class="archNote">设计取舍：不以召回数量代替可复核性。检索命中证据后，生成层仍可能错误归纳共同义务，因此 V3.6 计划单独验证逐省列证。</p></div></section>
+<section id="design" aria-labelledby="design-title">
+<div class="head"><span class="step">02　/　设计方案</span>
+<h2 id="design-title">跨省问题，如何分省取证？</h2>
+<p>两条检索词都从用户原问生成。Dify 先查山东，再查广东，最后合并两路证据。</p></div>
+<figure class="panel rag-map" aria-label="RAG 产品架构图">
+<div class="rag-live">
+<div class="rag-cap"><strong>RAG 产品架构</strong><span>在线问答 · Dify V3.5</span></div>
+<div class="rag-path">
+<div class="rag-unit">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h9M7 13h6"/></svg>
+<b>问题理解与改写</b><p><span>按省份和主题改写</span><br><span>生成鲁、粤检索词</span></p>
+</div>
+<div class="rag-wire fork" aria-hidden="true"><i></i><i></i></div>
+<div class="rag-branches">
+<div><b><em>先</em>山东检索</b><span>Top 10</span></div>
+<div><b><em>后</em>广东检索</b><span>Top 10</span></div>
+</div>
+<div class="rag-wire join" aria-hidden="true"><i></i><i></i></div>
+<div class="rag-unit">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+<b>证据合并</b><p><span>筛选版本、去重、标来源</span><br><span>跨省时每省最多 5 段</span></p>
+</div>
+<div class="rag-wire straight" aria-hidden="true"></div>
+<div class="rag-unit rag-answer">
+<b>Qwen-plus 生成回复</b>
+<p>按提示词核对主体和证据</p>
+<div><span>有依据</span>回答并列出出处</div>
+<div><span>依据不足</span>说明缺口或拒答</div>
+</div>
+</div>
+<div class="rag-kb">
+<div class="kb-origin"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg><b>两路共用<br>同一知识库</b></div>
+<div><b>父子分段</b><p>子段匹配，父段补足上下文</p></div>
+<div class="rag-retrieve"><div><b>混合检索</b><p>全文匹配 + 向量检索</p></div><span aria-hidden="true">→</span><div><b>Rerank 重排</b><p>qwen3-rerank</p></div></div>
+</div>
+</div>
+<figcaption class="rag-offline"><strong>离线优化</strong><div><span>评测</span><i>→</i><span>Badcase 复盘</span><i>→</i><span>调整</span><i>→</i><span>同题复测</span></div><small>由人工发起，独立于在线问答</small></figcaption>
+</figure>
+<details class="rag-proof">
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8" cy="9" r="1.4"/><path d="m3 17 5-4 4 3 5-6 4 4"/></svg>查看真实 Dify 工作流截图<span>V3.5　·　7 个节点</span></summary>
+<figure><div class="rag-photo" tabindex="0" role="region" aria-label="Dify 原始工作流，横向滚动可查看全部节点">
+<img src="assets/dify-chatflow-v35.png" width="4282" height="434" loading="lazy" alt="Dify 画布原图，用户输入、拆分问题、山东知识检索、广东知识检索、片段来源、Qwen-plus、直接回复依次连接。"></div>
+<figcaption><a href="assets/dify-chatflow-v35.png" target="_blank" rel="noopener">打开原图 ↗</a>上图按数据流分支，原图按执行顺序连线。广东检索使用自己的查询词，无需读取山东的检索结果。</figcaption></figure>
+</details>
+<div class="rag-trade"><h3>三个设计取舍</h3>
+<dl>
+<div><dt>跨省时每省最多留 5 段</dt><dd>避免一省占满候选。某省证据不足时，另一省仍最多保留 5 段。</dd></div>
+<div><dt>子段定位，父段补上下文</dt><dd>父段会占用更多上下文，但能保留同一条款里的适用主体、前提和例外。</dd></div>
+<div><dt>证据不足时限制回答</dt><dd>只有一省有依据时只答这一省。两边都缺直接依据时，说明缺口并拒答。</dd></div>
+</dl></div>
+</section>
 <section id="evaluation"><div class="head"><span class="step">03　/　评测设计</span><h2>只看结论，会多放过 5 道题</h2><p>模拟留出集有 47 道规则题，36 道核心结论正确，其中只有 31 道能用所引条文核实。另有 3 道边界题检查能否合理拒答。</p></div>
 <div class="panel"><div class="split"><div class="pane"><span class="lbl">V3.5　模拟留出集 · 50 题</span><div class="metric">68% <span>　34 / 50 完整通过</span></div>
 <div class="chart" aria-hidden="true"><i style="width:65.957%"></i><i style="width:10.638%"></i><i style="flex:1"></i></div>
