@@ -1,6 +1,6 @@
 [![电力市场规则问答助手 · 广东与山东 · AI 产品设计与评测](assets/cover.svg)](https://zephyrine31.github.io/power-rules-rag/)
 
-### [打开交互演示 ↗](https://zephyrine31.github.io/power-rules-rag/#demo)　·　[看评测结果](#评测结果)　·　[读需求摘要](https://zephyrine31.github.io/power-rules-rag/#prd)
+### [打开交互演示 ↗](https://zephyrine31.github.io/power-rules-rag/#demo)　·　[看评测结果](#评测结果)　·　[三阶段与版本对照](docs/changelog.md)　·　[读需求摘要](https://zephyrine31.github.io/power-rules-rag/#prd)
 
 交易新人查到一条规则，要把结论和出处一起交给同事复核。在 47 道模拟规则题里，有 5 道回答说对了结论，却没给出可靠依据。如果只统计答对了几题，这 5 次失败就看不见了。
 
@@ -58,17 +58,16 @@
 
 </details>
 
-## 为什么下一轮先改跨省比较
+<a id="为什么下一轮先改跨省比较"></a>
+## 从查到原文到核对引用
 
-**从检索到回答**　我把广东与山东的 10 份规则及通知按父子段组织，结合混合检索和重排。跨省问题分路取证，再按文件版本筛选、去重、标注来源，最后由 qwen-plus 生成带依据的回答。
-
-| 观察 | 我的判断与取舍 |
+| 阶段 | 观察与决定 |
 | --- | --- |
-| R15 单路检索的 10 段里只有 1 段来自山东，命中 1/4 项预设证据 | 拆成两路，各留 5 段。合并结果命中全部 4 项证据，但回答仍把广东试点写成共同义务。 |
-| 新增开发题 D22 问山东储能类聚合单元，回答引用了独立电站 | 同样写着“储能”，适用主体却不同。比对条文前，应先确认两边讨论的对象和条件。 |
-| 5 道跨省开发题里，有 2 道结论正确却引用未通过 | **V3.6 实验计划**　固定模型、知识库与检索，仅调整逐省列证要求。用相同题目对照首答，同时记录修复和退步。 |
+| 01　给答案附出处 | 原型用两省 10 份规则及通知构建知识库。发现山东条文被归到广东后，为每段标明省份与文件名，方便回查。 |
+| 02　分省找证据 | 一道跨省题的单路结果里，山东只占 1/10 段。分省检索、各留 5 段后，该题预设依据由命中 1 项变为 4 项全部命中。回答仍把试点说成共同义务。 |
+| 03　核对结论和引用 | 冻结后用模拟留出题验收，再单独做跨省开发实验。两道题的目标依据进入模型输入后，仍有选错条文、引用编号越界的问题。最近两轮均完整通过 2/6，保留原配置。 |
 
-R15 是历史单题观察，4/4 只描述该次合并结果。V3.6 尚未实测。
+[按版本查看三个阶段](docs/changelog.md)　四项依据只描述一道题的合并结果。六道跨省题用于调试，沿用原评分要点。50 道模拟留出题没有跨省比较，不能用不同题组计算涨幅。
 
 ---
 
@@ -78,4 +77,4 @@ R15 是历史单题观察，4/4 只描述该次合并结果。V3.6 尚未实测�
 
 ## 项目文档
 
-[PRD](docs/PRD.md) · [架构](docs/architecture.md) · [知识库](docs/knowledge-base.md) · [评测方法](docs/evaluation-method.md) · [Badcase](docs/badcases.md) · [V3.6 实验计划](docs/experiment-plan-v3.6.md) · [迭代记录](docs/changelog.md) · [脱敏评测样本](evaluation/sample-results.csv)
+[PRD](docs/PRD.md) · [架构](docs/architecture.md) · [知识库](docs/knowledge-base.md) · [评测方法](docs/evaluation-method.md) · [Badcase](docs/badcases.md) · [早期实验设想](docs/experiment-plan-v3.6.md) · [迭代记录](docs/changelog.md) · [脱敏评测样本](evaluation/sample-results.csv)
