@@ -75,3 +75,7 @@ R15 是历史单题观察，4/4 只描述该次合并结果。V3.6 尚未实测�
 [体验四个脱敏案例](https://zephyrine31.github.io/power-rules-rag/)　·　[下载 31 秒历史录屏](./walkthrough.webm?raw=true)
 
 交互页使用已保存的案例摘要，验收示例为建议写法。展示页不调用实时模型，未公开业务配置、完整题库或原始运行日志。仅供产品研究，不作为现行政策解读或交易建议。
+
+## 项目文档
+
+[PRD](docs/PRD.md) · [架构](docs/architecture.md) · [知识库](docs/knowledge-base.md) · [评测方法](docs/evaluation-method.md) · [Badcase](docs/badcases.md) · [V3.6 实验计划](docs/experiment-plan-v3.6.md) · [迭代记录](docs/changelog.md) · [脱敏评测样本](evaluation/sample-results.csv)
